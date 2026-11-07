@@ -21,23 +21,7 @@ app.use(requestLogger)
 
 //const Note = mongoose.model('Note', noteSchema)
 
-let notes = [
-  {
-    id: "1",
-    content: "HTML is easy",
-    important: true
-  },
-  {
-    id: "2",
-    content: "Browser can execute only JavaScript",
-    important: false
-  },
-  {
-    id: "3",
-    content: "GET and POST are the most important methods of HTTP protocol",
-    important: true
-  }
-]
+let notes = []
 
 app.get('/', (request, response) => {
   response.send('<h1>Hello World!</h1>')
@@ -103,11 +87,11 @@ app.post('/api/notes', (request, response) => {
   })
 })
 
-app.put('api/notes/:id', (request, response, next) => {
+app.put('/api/notes/:id', (request, response, next) => {
   const {content, important} = request.body
 
   Note.findById(request.params.id)
-    .then(note => {
+    .then((note) => {
       if(!note){
         return response.status(404).end()
       }
