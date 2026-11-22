@@ -1,3 +1,5 @@
+//You are most likely not using this file anymore, any changes overhere won't affect the backend
+//If changes to this file are not affecting the backend behaviour go make the same changes on the /models/note.js
 const mongoose = require('mongoose')
 
 require('dotenv').config()
@@ -15,8 +17,8 @@ mongoose.connect(url, { family: 4 })
   })
 
 const noteSchema = new mongoose.Schema({
-  content: String,
-  important: Boolean,
+  content:String,
+  important: Boolean
 })
 
 noteSchema.set('toJSON', {
